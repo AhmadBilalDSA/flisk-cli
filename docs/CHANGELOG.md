@@ -5,6 +5,10 @@ Notable changes to the `flisk` CLI. Versions match [npm](https://www.npmjs.com/p
 ## Unreleased
 
 - `flisk doctor` (Stack API routes) now warns when two services resolve to one API path, such as `orders` and `orders-api` (both `/api/orders`, since the `-api` suffix is dropped) or two services with the same `apiPath`. Their Traefik routers had the same rule and priority, so one service could not be reached, while `flisk up` printed the same URL for both.
+- A service with `featuresEnabled: ["maintenance"]` answered 404 on every URL in a standalone project: its Traefik routers name the `maintenance@file` middleware, which only the platform proxy defined, so Traefik refused them ("middleware \"maintenance@file\" does not exist"). The standalone Traefik now gets a pass-through `maintenance` middleware in `.flisk/.flisk-out/traefik-dynamic/maintenance.yml`.
+- The parked shop benchmark workflow no longer selects pull requests that only change TypeScript unit tests in its vendored extension directories. Runtime code, discovery, specs and shared Docker helpers retain their existing coverage; weekly and manual runs are unchanged (#10, partial scope fix).
+- Backend containers no longer carry a `<name>-redirect` Traefik middleware. No router used it, and its regex was wrapped in rule backticks, so it never matched: old `/<stack>-management/api/v1/...` URLs got 404 with or without it. The labels now define only middlewares that a router uses.
+
 - In a shared stack, a backend with an explicit Traefik host but no explicit path now scopes that host to its own `/api/<name>` route. Two backends can share one host without their host-only routers overlapping and sending requests to an arbitrary service.
 - Backend replicas now keep the logical service API path, including the bring-your-own trailing-slash redirect. The URL printed by `flisk up` remains routed when only numbered replicas are available.
 
