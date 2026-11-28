@@ -38,6 +38,9 @@ for (const file of [
 	"runtime/engine/future.test.ts",
 	"runtime/specs/future.test.ts",
 	"runtime/ext/future.test.ts",
+	// Excluded by main (#49): runtime docs and tests directories.
+	"runtime/engine/docs/README.md",
+	"runtime/engine/topologies/tilt/manifest/tests/test_validator.star",
 ]) {
 	test(`test-only change does not select the shop benchmark: ${file}`, () => {
 		assert.equal(triggers([file]), false);
@@ -50,9 +53,7 @@ for (const file of [
 	"runtime/specs/specs/TILT_TECH_STACK.star",
 	"runtime/shared-platform-engineering/docker-templates/install-deps.sh",
 	"runtime/ext/ide-components/shared/template_engine.py",
-	"runtime/engine/docs/README.md",
 	"runtime/discovery/test_resource_snapshot.py",
-	"runtime/engine/topologies/tilt/manifest/tests/test_validator.star",
 	"runtime/future-runtime-input.json",
 	"runtime/future.test.ts",
 	"runtime/shared-platform-engineering/docker-templates/future.test.ts",
