@@ -2,8 +2,8 @@
 
 Notable changes to the `flisk` CLI. Versions match [npm](https://www.npmjs.com/package/@flisk-sh/flisk?activeTab=versions) and the [binary releases](https://github.com/flisk-sh/releases/releases).
 
-
 ## Unreleased
+
 - The parked nightly adopter workflow generates disposable fixture passwords locally instead of passing a reusable repository secret into third-party stacks (#20).
 - Backend containers no longer carry a `<name>-redirect` Traefik middleware. No router used it, and its regex was wrapped in rule backticks, so it never matched: old `/<stack>-management/api/v1/...` URLs got 404 with or without it. The labels now define only middlewares that a router uses.
 - In a shared stack, a backend with an explicit Traefik host but no explicit path now scopes that host to its own `/api/<name>` route. Two backends can share one host without their host-only routers overlapping and sending requests to an arbitrary service.
