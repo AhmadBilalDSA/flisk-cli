@@ -6,7 +6,7 @@ const muted = { color: '#616e7c', marginTop: 0 };
 `;
 const CARD_STYLES = `const card = { border: '1px solid #d9e2ec', borderRadius: 8, padding: '1rem 1.25rem', margin: '1.5rem 0' };
 const cardHeader = { display: 'flex', justifyContent: 'space-between', alignItems: 'center' };
-const pre = { background: '#f5f7fa', borderRadius: 6, padding: '0.75rem', overflowX: 'auto' };
+const pre = { background: '#f5f7fa', borderRadius: 6, padding: '0.75rem', overflowX: 'auto' as const };
 `;
 /** Hints and links shared by both starters. They need no backend, so they appear in every frontend. */
 const STARTER_HINTS = `      <p>Edit <code>src/App.tsx</code> and save. It live-reloads.</p>
